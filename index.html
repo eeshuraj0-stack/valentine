@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>For Aradhyaa 💖</title>
+
+<style>
+body{
+    margin:0;
+    overflow:hidden;
+    font-family:Arial, sans-serif;
+    background:#ff1493;
+    text-align:center;
+    color:white;
+}
+
+/* Floating hearts */
+.heart{
+    position:fixed;
+    font-size:22px;
+    animation:floatUp linear infinite;
+    opacity:0.8;
+    z-index:1;
+}
+
+@keyframes floatUp{
+    0%{transform:translateY(100vh);}
+    100%{transform:translateY(-10vh);}
+}
+
+/* Center content */
+.container{
+    position:fixed;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    z-index:10;
+    animation:fadeIn 1.5s ease;
+}
+
+@keyframes fadeIn{
+    from{opacity:0;}
+    to{opacity:1;}
+}
+
+/* Gift bounce */
+.gift{
+    font-size:90px;
+    cursor:pointer;
+    animation:bounce 2s infinite;
+}
+
+@keyframes bounce{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-15px);}
+}
+
+/* Buttons */
+button{
+    padding:12px 25px;
+    font-size:18px;
+    border:none;
+    border-radius:25px;
+    cursor:pointer;
+    margin:10px;
+    transition:0.3s;
+}
+
+#yesBtn{
+    background:white;
+    color:#ff1493;
+    font-weight:bold;
+}
+
+#noBtn{
+    background:black;
+    color:white;
+    position:fixed;
+}
+
+/* Celebration burst */
+.burst{
+    position:fixed;
+    font-size:25px;
+    animation:burstUp 2s ease-out forwards;
+}
+
+@keyframes burstUp{
+    0%{opacity:1; transform:translateY(0) scale(1);}
+    100%{opacity:0; transform:translateY(-200px) scale(2);}
+}
+
+.hidden{display:none;}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div id="giftSection">
+    <div class="gift" onclick="openGift()">🎁</div>
+    <h2>Tap the gift Aradhyaa 💖</h2>
+</div>
+
+<div id="mainContent" class="hidden">
+    <h1>Aradhyaa 🌸</h1>
+
+    <p>
+    Since you came into my life,<br>
+    everything feels brighter and happier 💕<br><br>
+    Will you be my Valentine? 💘
+    </p>
+
+    <button id="yesBtn" onclick="sayYes()">Yes 💖</button>
+    <button id="noBtn" onclick="moveNo()">No 😅</button>
+
+</div>
+
+</div>
+
+<script>
+
+/* Floating background hearts */
+for(let i=0;i<30;i++){
+    let heart=document.createElement("div");
+    heart.className="heart";
+    heart.innerHTML="💖";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.animationDuration=(4+Math.random()*4)+"s";
+    document.body.appendChild(heart);
+}
+
+/* Open gift */
+function openGift(){
+    document.getElementById("giftSection").classList.add("hidden");
+    document.getElementById("mainContent").classList.remove("hidden");
+
+    let noBtn=document.getElementById("noBtn");
+    noBtn.style.top="60%";
+    noBtn.style.left="55%";
+}
+
+let yesScale=1;
+
+/* Move NO */
+function moveNo(){
+    let btn=document.getElementById("noBtn");
+    btn.style.top=Math.random()*80+"vh";
+    btn.style.left=Math.random()*80+"vw";
+
+    yesScale+=0.2;
+    document.getElementById("yesBtn").style.transform="scale("+yesScale+")";
+}
+
+/* YES celebration */
+function sayYes(){
+    document.getElementById("mainContent").innerHTML=
+    "<h1>YAYYYYY 🥳💖</h1>"+
+    "<h2>You made me the happiest person alive!</h2>"+
+    "<h3>Forever yours,<br>Eeshu 💘</h3>";
+
+    for(let i=0;i<50;i++){
+        let emoji=document.createElement("div");
+        emoji.className="burst";
+        emoji.innerHTML=["💖","🌸","✨","💕","🎉"][Math.floor(Math.random()*5)];
+        emoji.style.left=Math.random()*100+"vw";
+        emoji.style.top="70vh";
+        document.body.appendChild(emoji);
+        setTimeout(()=>emoji.remove(),2000);
+    }
+}
+
+</script>
+
+</body>
+</html>
